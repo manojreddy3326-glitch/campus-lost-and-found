@@ -22,6 +22,8 @@ Thumbs.db
 # test artefacts
 newman_report.json
 coverage/
+docs/
+postman/
 
 # Local extraction and evidence scratch space
 .tmp-*/

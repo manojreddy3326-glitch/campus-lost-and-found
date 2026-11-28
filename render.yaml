@@ -15,7 +15,7 @@ services:
       - key: JWT_SECRET
         generateValue: true
       - key: CORS_ORIGINS
-        value: https://campus-lost-found-web.onrender.com
+        value: https://campus-lost-found-web-ztvp.onrender.com
       - key: CAMPUS_TIME_ZONE
         value: Asia/Kolkata
 
@@ -27,7 +27,7 @@ services:
     staticPublishPath: dist
     envVars:
       - key: VITE_API_URL
-        value: https://campus-lost-found-api.onrender.com
+        value: https://campus-lost-found-api-sjpc.onrender.com
     routes:
       - type: rewrite
         source: /*
