@@ -150,11 +150,15 @@ API testing was completed with the local Postman workspace. Generated testing ar
 
 ## Deployment
 
-The repository includes a Render Blueprint in `render.yaml` for a Node/Express Web Service and a React/Vite Static Site. Before syncing it, create/configure the Atlas cluster and provide the Render `MONGO_URI` secret. Render generates `JWT_SECRET`; the Blueprint sets the production CORS origin and frontend API URL. Do not add `.env` files or database credentials to Git.
+The repository includes a Render Blueprint in `render.yaml` for the Express API and React/Vite static site. The live services are:
 
-The backend listens on Render's `PORT`, connects to MongoDB before accepting traffic, and exposes `/healthz` for readiness checks. The frontend build reads `VITE_API_URL` at build time. Keep `CORS_ORIGINS` set to the deployed frontend origin.
+- **Website:** https://campus-lost-found-web-ztvp.onrender.com
+- **API:** https://campus-lost-found-api-sjpc.onrender.com
+- **API readiness:** https://campus-lost-found-api-sjpc.onrender.com/healthz
 
-For an initial Atlas migration, make a private `mongodump` backup of `campus_lost_found`, restore it into the Atlas database without `--drop`, verify collection counts, and keep the local MongoDB instance unchanged. Atlas database users are configured separately from application users.
+The backend connects to MongoDB Atlas before accepting traffic. Render stores `MONGO_URI` and `JWT_SECRET` as private environment variables; the frontend reads `VITE_API_URL` at build time. Keep `CORS_ORIGINS` set to the deployed frontend origin. Do not add `.env` files or database credentials to Git.
+
+The local MongoDB database was backed up and migrated additively to Atlas. The local database remains intact. Atlas application database users are separate from portal login accounts.
 
 ---
 
