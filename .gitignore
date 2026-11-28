@@ -1,0 +1,33 @@
+# dependencies
+node_modules/
+
+# environment
+.env*
+!.env.example
+
+# build output
+dist/
+build/
+
+# logs
+npm-debug.log*
+*.log
+
+# editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# test artefacts
+newman_report.json
+coverage/
+
+# Local extraction and evidence scratch space
+.tmp-*/
+
+# Database backups contain private account and listing data
+*.archive
+*.bson
+*.bson.gz
+.private-data-backups/
